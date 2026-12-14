@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS AI Coach v5 — by Vaibhav</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><link rel="stylesheet" href="style.css"></head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand"><div class="brand-mark">V</div><div><strong>IELTS AI Coach</strong><span>by Vaibhav · v5</span></div></div>
+  <div class="side-xp"><div class="row between"><span id="xp-pill-side">⭐ 0 XP</span><span class="muted" id="countdown-side">—</span></div><div class="xpbar"><div id="xp-fill"></div></div><p class="muted tiny" id="xp-next">Keep learning to level up.</p></div>
+  <nav class="sidenav">
+    <p class="navlabel">Start</p>
+    <button class="tab active" data-tab="home">🏠 &nbsp;Dashboard</button>
+    <p class="navlabel">Learn</p>
+    <button class="tab" data-tab="library">🗂️ &nbsp;My Library</button>
+    <button class="tab" data-tab="videos">📺 &nbsp;Liz Videos</button>
+    <p class="navlabel">Practice</p>
+    <button class="tab" data-tab="writing">✍️ &nbsp;Writing</button>
+    <button class="tab" data-tab="reading">📖 &nbsp;Reading</button>
+    <button class="tab" data-tab="listening">🎧 &nbsp;Listening</button>
+    <button class="tab" data-tab="speaking">🎤 &nbsp;Speaking</button>
+    <button class="tab" data-tab="vocab">🃏 &nbsp;Vocab &amp; Grammar</button>
+    <button class="tab" data-tab="mock">🏆 &nbsp;Cue Cards &amp; Mock</button>
+    <p class="navlabel">Review</p>
+    <button class="tab" data-tab="compare">🔁 &nbsp;Draft Compare</button>
+    <button class="tab" data-tab="notebook">📓 &nbsp;Error Notebook</button>
+    <button class="tab" data-tab="progress">📈 &nbsp;Progress</button>
+  </nav>
+  <div class="side-foot">Exam · 20 Nov 2026<br>Built from my own study library</div>
+</aside>
+<div class="mainwrap">
+<header class="topbar">
+  <div><h2 class="top-title">Good luck today, Vaibhav</h2><span class="muted" id="countdown">Exam: — days left</span></div>
+  <div class="header-right">
+    <span class="pill gold" id="xp-pill">⭐ 0 XP · Level 1</span>
+    <span id="timer-display">40:00</span>
+    <button id="timer-start" class="btn small">▶ Timer</button>
+    <button id="timer-reset" class="btn small ghost">Reset</button>
+  </div>
+</header>
+<main>
+<!-- HOME / DASHBOARD -->
+<section id="panel-home" class="panel active">
+  <div class="hero-card">
+    <span class="eyebrow">YOUR LEARNING PATH</span>
+    <h1>Learn. Practice. Fix. Repeat.</h1>
+    <p>This app doesn't just test you — it teaches in a loop. Follow the path in order: learn the structure, watch Liz teach it, plan from your Topic Bank, practise timed, analyse, fix the #1 error, then prove the fix with a rewrite.</p>
+    <div id="path-list"></div>
+    <div class="xpbar big"><div id="path-fill"></div></div>
+    <p class="muted" id="path-progress">0% of today's path done</p>
+  </div>
+  <div class="stats-row">
+    <div class="stat"><strong id="stat-attempts">0</strong><span>attempts tracked</span></div>
+    <div class="stat"><strong id="stat-best">—</strong><span>best writing band</span></div>
+    <div class="stat"><strong id="stat-avg">—</strong><span>average band</span></div>
+    <div class="stat"><strong id="stat-xp">0</strong><span>total XP earned</span></div>
+    <div class="stat"><strong id="stat-streak">0</strong><span>activities done</span></div>
+  </div>
+  <div class="grid">
+    <div class="card"><h2>📅 Today's Plan</h2><div id="today-plan"></div></div>
+    <div class="card"><h2>🎯 Fix First — Your Known Traps</h2>
+      <div class="upgrade"><b>Task 1 figure swaps</b> — always do the list-first check before writing a single sentence.</div>
+      <div class="upgrade"><b>Writing structure</b> — 4 paragraphs, overview with no figures, position stated in the intro.</div>
+      <div class="upgrade"><b>Speaking fillers</b> — replace "um / like" with a silent pause. Your Speaking tab now measures this live.</div>
+      <div class="upgrade"><b>Weak words</b> — good / very / many cap your Lexical band. The Synonym Bank fixes exactly this.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITING -->
+<section id="panel-writing" class="panel">
+  <div class="teach"><b>How to learn here:</b> 1) Pick a topic &amp; structure in <i>My Library</i> &nbsp;→&nbsp; 2) Plan 5 mins &nbsp;→&nbsp; 3) Write timed (40m timer, top right) &nbsp;→&nbsp; 4) Analyse — read <b>Fix First</b> before the scores &nbsp;→&nbsp; 5) Rewrite only that one thing, then Draft Compare.</div><div class="card" style="margin-bottom:14px"><h2>🎲 Need a topic?</h2><p id="prompt-text" class="prompt">Click for a random Task 2 prompt from the library of 12.</p><button class="btn" id="prompt-btn">Random Task 2 Prompt</button> <button class="btn ghost" id="prompt-t1-btn">Random Task 1 Prompt</button></div>
+  <div class="grid">
+    <div class="card"><h2>Writing Task 2</h2><textarea id="writing-input" placeholder="Paste your Task 2 essay (250–320 words)…"></textarea><div class="row between"><span id="writing-count" class="muted">0 words</span><span><button class="btn ghost" id="writing-sample">Load sample</button> <button class="btn primary" id="writing-analyse">Analyse →</button></span></div>
+      <hr><h2>Writing Task 1</h2><label class="muted">List-first: figures in legend order first</label><input id="task1-figures" type="text" placeholder="e.g. Culture 82.8k, Travel 60.9k…"><textarea id="task1-input" style="min-height:150px" placeholder="Paste your Task 1 answer (150+ words)…"></textarea><div class="row between"><span id="task1-count" class="muted">0 words</span><button class="btn primary" id="task1-analyse">Analyse Task 1 →</button></div></div>
+    <div class="card" id="writing-result"><h2>Results</h2><p class="muted">Band breakdown, feedback, vocabulary upgrades and paraphrase practice appear here.</p><div id="paraphrase-box"></div></div>
+  </div>
+</section>
+
+<!-- READING -->
+<section id="panel-reading" class="panel"><div class="grid">
+  <div class="card"><h2>Reading Practice — Set 1</h2><div id="reading-passage" class="passage"></div></div>
+  <div class="card"><h2>Questions</h2><p class="muted">True / False / Not Given + Multiple Choice. Auto-marked.</p><div id="reading-questions"></div><button class="btn primary" id="reading-submit">Submit Answers (+15 XP)</button><div id="reading-result" style="margin-top:12px"></div><button class="btn ghost" id="reading-next">Load Set 2 →</button></div>
+</div></section>
+
+<!-- LISTENING -->
+<section id="panel-listening" class="panel"><div class="grid">
+  <div class="card"><h2>Listening Practice</h2><p class="muted">The app reads a passage aloud using text-to-speech — like a real listening test, you do NOT see the text first. Listen twice max, then answer.</p><button class="btn danger" id="listen-play">▶ Play Audio (1st listen)</button> <button class="btn ghost" id="listen-replay">↻ Replay (2nd listen)</button><p id="listen-count" class="muted">Plays used: 0 / 2</p><button class="btn ghost" id="listen-reveal">Show transcript (after answering)</button><div id="listen-transcript" class="passage" style="display:none"></div></div>
+  <div class="card"><h2>Questions</h2><div id="listening-questions"></div><button class="btn primary" id="listening-submit">Submit Answers (+15 XP)</button><div id="listening-result" style="margin-top:12px"></div></div>
+</div></section>
+
+<!-- SPEAKING -->
+<section id="panel-speaking" class="panel">
+  <div class="teach"><b>How speaking is marked:</b> Fluency (keep going, don't self-correct every word), Lexical Resource (topic words, not "good/very"), Grammar range, Pronunciation. This tab trains the first two and shows your pace live.</div>
+  <div class="grid">
+    <div class="card">
+      <h2>1 · Choose your part</h2>
+      <div class="row" id="speaking-parts">
+        <button class="btn sp-part primary" data-part="1">Part 1 · Short answers</button>
+        <button class="btn sp-part" data-part="2">Part 2 · 2-min talk</button>
+        <button class="btn sp-part" data-part="3">Part 3 · Discussion</button>
+      </div>
+      <p id="speaking-guide" class="prompt"></p>
+      <h2>2 · Record</h2>
+      <div class="rec-box">
+        <button class="btn danger big" id="record-btn">● Start Recording</button>
+        <div><div id="speaking-timer">00:00</div><span id="record-status" class="muted">Ready — Chrome, mic allowed</span></div>
+      </div>
+      <p id="speaking-error" class="wrong"></p>
+      <p class="muted">Speaking… your final words lock in black; grey interim words are still being heard. If recording stops on a pause, just press Start again — your transcript continues, it won't be wiped.</p>
+      <h2>3 · Your transcript</h2>
+      <textarea id="speaking-input" placeholder="Your words appear here… or paste / type a transcript"></textarea>
+      <div class="row between"><span id="speaking-count" class="muted">0 words</span>
+        <span><button class="btn ghost" id="speaking-sample">Load sample</button> <button class="btn ghost" id="speaking-clear">Clear</button> <button class="btn primary" id="speaking-analyse">Analyse Speaking →</button></span></div>
+    </div>
+    <div>
+      <div class="card" id="speaking-result"><h2>Your Teacher Feedback</h2><p class="muted">Pace (words per minute), filler rate, vocabulary and a Fix First lesson will appear here.</p></div>
+      <div class="card" style="margin-top:14px"><h2>🗣️ Phrase Bank — sound Band 7+</h2><div id="phrase-bank"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- VOCAB & GRAMMAR -->
+<section id="panel-vocab" class="panel"><div class="grid">
+  <div class="card"><h2>🃏 Academic Word Flashcards</h2><div id="flashcard" class="flashcard">Click Next Card</div><div class="row"><button class="btn" id="flash-next">Next Card →</button><button class="btn ghost" id="flash-flip">Flip (meaning)</button><button class="btn primary" id="flash-know">✓ I Know This (+2 XP)</button></div><p class="muted" id="flash-progress">Deck: 30 Academic Word List words</p><hr><h2>Vocab Quiz</h2><div id="vocab-quiz"></div><button class="btn primary" id="vocab-start">Start 5-Question Quiz (+15 XP)</button><div id="vocab-result"></div></div>
+  <div class="card"><h2>Grammar Drills</h2><p class="muted">Articles, prepositions, subject-verb agreement — pick the correct sentence.</p><div id="grammar-quiz"></div><button class="btn primary" id="grammar-start">Start Grammar Drill (+15 XP)</button><div id="grammar-result"></div><hr><h2>🔁 Synonym Bank — from your Synonym book (80 pairs)</h2><div id="syn-card" class="flashcard">Click Next Synonym</div><div class="row"><button class="btn" id="syn-next">Next Synonym →</button><button class="btn ghost" id="syn-flip">Reveal Synonym</button><button class="btn primary" id="syn-quiz-btn">Quiz Me (random)</button></div><p class="muted" id="syn-progress">Word 1 / 80 — use these instead of repeating basic words in essays</p><div id="syn-quiz"></div><hr><h2>📚 Idioms for Speaking Band 7+</h2><div id="idiom-list"></div><button class="btn" id="idiom-btn">Show Random Idiom</button><p id="idiom-text" class="prompt"></p></div>
+</div></section>
+
+<!-- MOCK / CUE CARDS -->
+<section id="panel-mock" class="panel"><div class="grid">
+  <div class="card"><h2>🎤 Speaking Part 2 Cue Cards</h2><div id="cue-text" class="prompt">Click for a cue card, take 1 minute to prepare, then speak 2 minutes.</div><button class="btn" id="cue-btn">Random Cue Card</button> <button class="btn ghost" id="cue-prep">Start 1-min Prep Timer</button> <button class="btn ghost" id="cue-speak">Start 2-min Speak Timer</button><p class="muted" id="cue-timer"></p><hr><h2>Part 3 Follow-ups</h2><p id="part3-text" class="muted">Your Part 3 questions appear with the cue card.</p></div>
+  <div class="card"><h2>🏆 Full Mock Checklist</h2><p class="muted">Tick off a full mock in exam order. All 4 = +30 XP bonus.</p><div id="mock-list"></div><div id="mock-result"></div><hr><h2>Sentence Upgrade Tool</h2><textarea id="upgrade-input" style="min-height:90px" placeholder="Paste one weak sentence, e.g. 'Technology is very good for people.'"></textarea><button class="btn primary" id="upgrade-btn">Upgrade My Sentence</button><div id="upgrade-result"></div></div>
+</div></section>
+
+<!-- COMPARE -->
+<section id="panel-compare" class="panel"><div class="grid">
+  <div class="card"><h2>Draft 1 (earlier)</h2><textarea id="compare-a" placeholder="Paste your first draft…"></textarea></div>
+  <div class="card"><h2>Draft 2 (rewrite)</h2><textarea id="compare-b" placeholder="Paste your improved draft…"></textarea></div>
+</div><div class="card" style="margin-top:14px"><button class="btn primary" id="compare-btn">Compare Drafts →</button><div id="compare-result" style="margin-top:12px"><p class="muted">See band, word count, diversity and overused-word change between drafts — proof of progress for yourself (and a great story for applications).</p></div></div></section>
+
+<!-- NOTEBOOK -->
+<section id="panel-notebook" class="panel"><div class="card"><h2>📓 My Error Notebook</h2><p class="muted">Log every mistake you keep repeating. Saved in your browser automatically.</p><textarea id="notebook-input" style="min-height:220px" placeholder="e.g. 6 Nov — Task 1: swapped Culture/Travel figures again. Fix: list-first check.&#10;Grammar: 'people is' → people are."></textarea><div class="row"><button class="btn primary" id="notebook-save">Save Notebook (+5 XP)</button><button class="btn ghost" id="notebook-export">⬇ Export as .txt</button><span class="muted" id="notebook-status"></span></div></div></section>
+
+<!-- LIBRARY -->
+<section id="panel-library" class="panel"><div class="card"><h2>🗂️ Topic Bank — from your books (Liz / Simon / Makkar / Ideas)</h2><p class="muted">Pick a topic: ideas for, ideas against, and topic vocabulary — paraphrased from your material. Use it to plan an essay in 5 minutes.</p><div class="row" id="topic-buttons"></div><div id="topic-detail"></div></div>
+<div class="grid" style="margin-top:14px"><div class="card"><h2>✍️ Essay Structures (8 types)</h2><div id="structure-list"></div></div>
+<div class="card"><h2>📊 Task 1 Guide by Chart Type (Ryan + Simon)</h2><div id="task1-list"></div><hr><h2>📖 Reading Paper Topics (101 Papers)</h2><p class="muted">Themes in your reading book — skim a title, predict the passage, then practise:</p><div id="reading-topics"></div><hr><h2>🎧 Listening Word Themes (1200 Words book)</h2><div id="listening-themes"></div></div></div></section>
+
+<!-- VIDEOS -->
+<section id="panel-videos" class="panel"><div class="card"><h2>📺 IELTS Liz — Video Lessons</h2><p class="muted">17 verified Liz lessons from ieltsliz.com / her YouTube channel, organised by skill. Videos play inside the app (needs internet). Watch one, then do the matching practice tab and log it in your Notebook.</p><div class="row" id="video-filters"></div><div id="video-now"></div><div id="video-list" class="video-grid"></div><p class="muted">All videos: <a href="https://ieltsliz.com/ielts-liz-youtube-channel-free-videos/" target="_blank" style="color:#8b93ff">IELTS Liz free videos page</a></p></div></section>
+
+<!-- PROGRESS -->
+<section id="panel-progress" class="panel"><div class="card"><h2>Progress Tracker</h2><canvas id="progress-chart" width="800" height="260"></canvas><div id="progress-list"></div><div class="row"><button class="btn" id="export-csv">⬇ Export Progress as CSV</button><button class="btn ghost" id="clear-progress">Clear history</button></div></div></section>
+</main>
+<footer><p>Built by Vaibhav — CS/AI applicant, IELTS 20 Nov 2026. v5: black premium redesign · built from Vaibhav's own IELTS books + IELTS Liz videos · teaching-first, Web Speech API, Speech Synthesis, Canvas charts, localStorage XP system. Band estimates are transparent heuristics, not official scores.</p></footer>
+</div></div>
+<script src="content.js"></script>
+<script src="app.js"></script>
+</body></html>
